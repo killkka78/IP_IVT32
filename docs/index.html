@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ремонт обуви на улице Петрова, 1 в Йошкар-Оле. Набойки, подошвы, молнии, чистка и покраска. Услуги, фото до и после ремонта, адрес и маршрут.">
+  <meta name="theme-color" content="#faf7f1">
+  <title>Ремонт обуви на Петрова, 1 — Йошкар-Ола</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./assets/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">Мастерская на Петрова</a>
+      <nav aria-label="Основное меню">
+        <a href="#services">Услуги</a>
+        <a href="#work">Работы</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="header-call" href="tel:+78362661988">+7 (8362) 66-19-88</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> Йошкар-Ола · Сомбатхей</p>
+          <h1 id="hero-title">Ремонт обуви<br>на Петрова, 1</h1>
+          <p class="hero-description">Меняем набойки, подошвы и молнии. Красим и чистим обувь.</p>
+          <dl class="hero-hours">
+            <div><dt>Пн–Пт</dt><dd>08:00–18:00</dd></div>
+            <div><dt>Сб</dt><dd>09:00–14:00</dd></div>
+            <div><dt>Вс</dt><dd>Выходной</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="button button-primary" href="tel:+78362661988">Позвонить в мастерскую</a>
+            <a class="button button-outline" href="#contacts">Как добраться</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <div class="hero-image">
+            <img src="./assets/workshop-photo.jpg" width="1440" height="960" fetchpriority="high" alt="Мастер с сапожными клещами работает над швом чёрной туфли">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="services" class="section wrap" aria-labelledby="services-title">
+      <div class="section-heading">
+        <h2 id="services-title">Что нужно починить?</h2>
+        <p>Выберите, что случилось с обувью. Возможность ремонта, цену и сроки уточняйте у мастера.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Фильтр услуг" hidden>
+        <button type="button" data-filter="all" aria-pressed="true" aria-controls="service-list">Все услуги</button>
+        <button type="button" data-filter="heels" aria-pressed="false" aria-controls="service-list">Каблуки</button>
+        <button type="button" data-filter="soles" aria-pressed="false" aria-controls="service-list">Подошва</button>
+        <button type="button" data-filter="fasteners" aria-pressed="false" aria-controls="service-list">Застёжки</button>
+        <button type="button" data-filter="fit" aria-pressed="false" aria-controls="service-list">Швы и посадка</button>
+        <button type="button" data-filter="felt" aria-pressed="false" aria-controls="service-list">Валенки</button>
+        <button type="button" data-filter="care" aria-pressed="false" aria-controls="service-list">Чистка и уход</button>
+      </div>
+      <p class="visually-hidden" id="filter-status" role="status"></p>
+      <div class="service-grid" id="service-list">
+        <article class="service-card" data-category="heels">
+          <h3>Каблуки и набойки</h3>
+          <ul>
+            <li>Набойки металлические</li>
+            <li>Набойки полиуретановые</li>
+            <li>Набойки капроновые</li>
+            <li>Замена каблуков (мужские, женские)</li>
+            <li>Покраска каблуков</li>
+            <li>Набивка каблуков</li>
+            <li>Крепление каблука</li>
+          </ul>
+        </article>
+        <article class="service-card" data-category="soles">
+          <h3>Подошва и стельки</h3>
+          <ul>
+            <li>Замена профилактики</li>
+            <li>Установка, замена рубчиков</li>
+            <li>Круговая прошивка</li>
+            <li>Замена супинаторов</li>
+            <li>Замена подошвы</li>
+            <li>Подклейка подошвы</li>
+            <li>Замена внутренней стельки</li>
+            <li>Ремонт перелома подошвы</li>
+            <li>Прошивка под профилактикой</li>
+          </ul>
+        </article>
+        <article class="service-card" data-category="fasteners">
+          <h3>Молнии и фурнитура</h3>
+          <ul>
+            <li>Замена бегунков</li>
+            <li>Замена молнии</li>
+            <li>Замена резинок</li>
+            <li>Замена крючков</li>
+            <li>Замена липучек</li>
+          </ul>
+        </article>
+        <article class="service-card" data-category="fit">
+          <h3>Швы и посадка</h3>
+          <ul>
+            <li>Ушивки</li>
+            <li>Замена карманов</li>
+            <li>Заплаты (наружные, внутренние)</li>
+            <li>Прошивка заднего шва</li>
+            <li>Вставка клиньев</li>
+            <li>Срезка голенищ</li>
+            <li>Ушивка голенищ</li>
+            <li>Растяжка обуви</li>
+          </ul>
+        </article>
+        <article class="service-card" data-category="felt">
+          <h3>Подшивка валенок</h3>
+          <ul>
+            <li>Подшивка валенок на микропор</li>
+            <li>Подшивка валенок на войлок</li>
+            <li>Подшивка валенок со своим материалом</li>
+          </ul>
+        </article>
+        <article class="service-card" data-category="care">
+          <h3>Чистка и покраска</h3>
+          <ul>
+            <li>Покраска обуви</li>
+            <li>Профессиональная чистка обуви</li>
+            <li>Устранение сдиров, царапин</li>
+            <li>Выведение солей (реагентов)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" class="section work-section" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 id="work-title">Примеры работ</h2>
+        <div class="work-grid">
+          <article class="work-card">
+            <h3>Замшевые кроссовки</h3>
+            <div class="work-pair">
+              <figure>
+                <a href="./assets/work/work-1-before.jpg" aria-label="Открыть фото замшевых кроссовок до ремонта">
+                  <img src="./assets/work/work-1-before.jpg" width="904" height="1200" loading="lazy" decoding="async" alt="Замшевые кроссовки с побледневшим верхом">
+                </a>
+                <figcaption>До ремонта</figcaption>
+              </figure>
+              <figure>
+                <a href="./assets/work/work-1-after.jpg" aria-label="Открыть фото замшевых кроссовок после ремонта">
+                  <img src="./assets/work/work-1-after.jpg" width="904" height="1200" loading="lazy" decoding="async" alt="Те же кроссовки с насыщенным зелёным верхом">
+                </a>
+                <figcaption>После ремонта</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="work-card">
+            <h3>Чёрные кожаные ботинки</h3>
+            <div class="work-pair">
+              <figure>
+                <a href="./assets/work/work-4-before.jpg" aria-label="Открыть фото чёрных кожаных ботинок до ремонта">
+                  <img src="./assets/work/work-4-before.jpg" width="904" height="1200" loading="lazy" decoding="async" alt="Чёрные кожаные ботинки с потёртостями на носках">
+                </a>
+                <figcaption>До ремонта</figcaption>
+              </figure>
+              <figure>
+                <a href="./assets/work/work-4-after.jpg" aria-label="Открыть фото чёрных кожаных ботинок после ремонта">
+                  <img src="./assets/work/work-4-after.jpg" width="904" height="1200" loading="lazy" decoding="async" alt="Те же чёрные кожаные ботинки с блестящей поверхностью">
+                </a>
+                <figcaption>После ремонта</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process section" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 id="process-title">Как сдать обувь в ремонт</h2>
+        <ol class="process-list">
+          <li><h3>Опишите проблему</h3><p>Позвоните и уточните, стоит ли привозить пару на осмотр.</p></li>
+          <li><h3>Покажите обувь мастеру</h3><p>На месте уточните, какие работы возможны и сколько они будут стоить.</p></li>
+          <li><h3>Уточните, когда забрать</h3><p>Перед тем как оставить обувь, договоритесь о сроке и способе связи.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq" class="section wrap faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Частые вопросы</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Как узнать стоимость?</summary>
+          <p>Позвоните в мастерскую и опишите поломку. Чтобы оценить ремонт, мастеру может понадобиться осмотреть обувь.</p>
+        </details>
+        <details>
+          <summary>Можно ли забрать обувь в тот же день?</summary>
+          <p>Уточните срок у мастера до визита. Он зависит от характера поломки и загрузки мастерской.</p>
+        </details>
+        <details>
+          <summary>Как найти мастерскую?</summary>
+          <p>Мастерская находится на улице Петрова, 1 в Йошкар-Оле. Откройте <a href="#contacts">раздел с адресом и маршрутом</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contacts" class="contact-section section" aria-labelledby="contacts-title">
+      <div class="wrap contact-inner">
+        <div>
+          <h2 id="contacts-title">Как нас найти</h2>
+          <address>Йошкар-Ола, ул. Петрова, 1</address>
+          <ul class="contact-phones" aria-label="Телефоны мастерской">
+            <li><a href="tel:+78362661988">+7 (8362) 66-19-88</a></li>
+            <li><a href="tel:+79024391988">+7 (902) 439-19-88</a></li>
+            <li><a href="tel:+79023262261">+7 (902) 326-22-61</a></li>
+          </ul>
+          <p>Пн–Пт 08:00–18:00 · Сб 09:00–14:00<br>Вс — выходной</p>
+          <div class="contact-channels" role="group" aria-label="Написать мастерской">
+            <a class="button button-outline channel-link" href="https://vk.ru/remontyo" aria-label="ВКонтакте" title="ВКонтакте">
+              <img src="./assets/vk-logo.png" width="32" height="32" alt="">
+            </a>
+            <a class="button button-outline channel-link" href="https://wa.me/79024391988" aria-label="WhatsApp" title="WhatsApp">
+              <img src="./assets/whatsapp-logo.png" width="32" height="32" alt="">
+            </a>
+          </div>
+          <a class="button button-outline contact-map-link" href="https://yandex.com/maps/org/remont_obuvi/1068197811/">Открыть в Яндекс Картах <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="contact-map">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?z=16&amp;ol=biz&amp;oid=1068197811&amp;lang=ru_RU"
+            title="Яндекс Карта: мастерская «Ремонт обуви», Йошкар-Ола, Петрова, 1"
+            width="720"
+            height="360"
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Учебный прототип. Телефон и график взяты из открытых справочников.</p>
+      <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
