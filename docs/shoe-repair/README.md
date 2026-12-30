@@ -8,9 +8,9 @@
 
 ## Публикация на GitHub Pages
 
-[Сайт мастерской на GitHub Pages](https://killkka78.github.io/IP_IVT32/)
+[Сайт мастерской на GitHub Pages](https://killkka78.github.io/IP_IVT32/shoe-repair/)
 
-Источником публикации служит папка `docs` ветки `main` репозитория [killkka78/IP_IVT32](https://github.com/killkka78/IP_IVT32). В ней лежат `index.html` и папка `assets`. Чтобы обновить сайт, перенесите в `docs` изменённые файлы лендинга с сохранением их относительных путей и отправьте коммит в `main`. GitHub Pages запустит новое развёртывание.
+GitHub Pages публикует папку `docs` ветки `main` репозитория [killkka78/IP_IVT32](https://github.com/killkka78/IP_IVT32). Файлы лендинга находятся в `docs/shoe-repair/`. Чтобы обновить сайт, перенесите изменённые файлы в эту подпапку с сохранением относительных путей и отправьте коммит в `main`. GitHub Pages запустит новое развёртывание.
 
 [Документация GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
