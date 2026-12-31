@@ -124,3 +124,15 @@ function enableWorkViewer() {
 if (viewer && typeof viewer.showModal === 'function' && photoLinks.length > 0) {
   enableWorkViewer();
 }
+
+const mapButton = document.querySelector('#show-contact-map');
+const mapFrame = document.querySelector('#contact-map-frame');
+
+mapButton.addEventListener('click', () => {
+  mapButton.closest('.map-placeholder').hidden = true;
+  mapFrame.src = mapFrame.dataset.src;
+  mapFrame.hidden = false;
+  mapFrame.focus({ preventScroll: true });
+}, { once: true });
+
+mapButton.hidden = false;

@@ -192,8 +192,10 @@ address { margin-top: 1rem; font-size: 1.25rem; font-style: normal; }
 .contact-channels .channel-link { inline-size: 3rem; block-size: 3rem; padding: 0; }
 .channel-link img { object-fit: contain; }
 .contact-map-link { margin-top: .55rem; }
-.contact-map { padding: .35rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--card); }
-.contact-map iframe { display: block; width: 100%; height: clamp(17.5rem, 28vw, 23rem); border: 0; border-radius: .3rem; background: var(--paper); }
+.contact-map { --map-height: clamp(17.5rem, 28vw, 23rem); padding: .35rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--card); }
+.map-placeholder { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .55rem; height: var(--map-height); padding: 1.25rem; border-radius: .3rem; background: var(--paper); text-align: center; }
+.contact-inner .map-placeholder p { max-width: 22rem; margin: 0; }
+.contact-map iframe { display: block; width: 100%; height: var(--map-height); border: 0; border-radius: .3rem; background: var(--paper); }
 footer { background: var(--paper); color: var(--muted); border-top: 1px solid var(--line); font-size: .86rem; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; padding-block: 1.15rem; }
 
