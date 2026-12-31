@@ -16,7 +16,12 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+html {
+  --header-height: 4.25rem;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + .5rem);
+  scrollbar-gutter: stable;
+}
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--sans); }
 a { color: inherit; text-underline-offset: .22em; }
 button { font: inherit; }
@@ -41,14 +46,21 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.35rem); }
 
 .skip-link:focus {
   position: fixed;
-  z-index: 1;
+  z-index: 3;
   top: 1rem;
   left: 1rem;
   background: var(--card);
   padding: .5rem 1rem;
 }
 
-.site-header { background: var(--card); border-bottom: 1px solid var(--line); }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgb(255 255 255 / 92%);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
 .header-inner { min-height: 4.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .header-inner a { text-decoration: none; }
 .brand { max-width: 13rem; font-size: .95rem; font-weight: 650; line-height: 1.25; }
@@ -215,6 +227,7 @@ footer { background: var(--paper); color: var(--muted); border-top: 1px solid va
 }
 
 @media (max-width: 650px) {
+  html { --header-height: 7rem; }
   .wrap { width: calc(100% - 2rem); }
   .header-inner { min-height: 0; flex-wrap: wrap; padding-block: .7rem; gap: .5rem 1rem; }
   nav { order: 1; width: 100%; gap: .8rem; }

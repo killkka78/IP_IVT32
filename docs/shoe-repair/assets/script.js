@@ -1,3 +1,14 @@
+const siteHeader = document.querySelector('.site-header');
+
+function updateHeaderHeight() {
+  document.documentElement.style.setProperty('--header-height', `${siteHeader.offsetHeight}px`);
+}
+
+updateHeaderHeight();
+if ('ResizeObserver' in window) {
+  new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+}
+
 const filters = document.querySelectorAll('[data-filter]');
 const cards = document.querySelectorAll('[data-category]');
 const filterStatus = document.querySelector('#filter-status');
