@@ -127,10 +127,24 @@ summary { display: flex; min-height: var(--summary-height); align-items: center;
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+" / ""; font-size: 1.35rem; color: var(--accent); }
 details[open] summary::after { content: "−" / ""; }
-details p { padding-bottom: 1rem; color: var(--muted); animation: answer-in .22s ease-out; }
+details p { padding-bottom: 1rem; color: var(--muted); }
+details[open] p { animation: answer-in .26s ease-out; }
 @keyframes answer-in {
   from { opacity: 0; transform: translateY(-.3rem); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  .faq-list details::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: block-size .34s ease, opacity .28s ease, content-visibility .34s allow-discrete;
+  }
+
+  .faq-list details[open]::details-content { block-size: auto; opacity: 1; }
+  .faq-list details[open] p { animation: none; }
 }
 
 .contact-section { background: var(--accent-light); }
@@ -180,5 +194,6 @@ footer { background: var(--paper); color: var(--muted); border-top: 1px solid va
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button { transition: none; }
-  details p { animation: none; }
+  details[open] p { animation: none; }
+  .faq-list details::details-content { transition: none; }
 }
