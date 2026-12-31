@@ -76,12 +76,8 @@
             <a class="button button-outline" href="#contacts">Как добраться</a>
           </div>
         </div>
-        <figure class="hero-photo">
-          <div class="hero-image">
-            <img src="./assets/workshop-photo.jpg" width="1440" height="960" fetchpriority="high" alt="Мастер с сапожными клещами работает над швом чёрной туфли">
-          </div>
-        </figure>
       </div>
+      <img class="hero-photo" src="./assets/workshop-photo.jpg" width="1440" height="960" fetchpriority="high" alt="Мастер с сапожными клещами работает над швом чёрной туфли">
     </section>
 
     <section id="services" class="section wrap" aria-labelledby="services-title">
@@ -246,11 +242,18 @@
           <h2 id="contacts-title">Как нас найти</h2>
           <address>Йошкар-Ола, ул. Петрова, 1</address>
           <ul class="contact-phones" aria-label="Телефоны мастерской">
-            <li><a href="tel:+78362661988">+7 (8362) 66-19-88</a></li>
+            <li><a class="contact-phone-primary" href="tel:+78362661988">+7 (8362) 66-19-88</a></li>
             <li><a href="tel:+79024391988">+7 (902) 439-19-88</a></li>
             <li><a href="tel:+79023262261">+7 (902) 326-22-61</a></li>
           </ul>
-          <p>Пн–Пт 08:00–18:00 · Сб 09:00–14:00<br>Вс — выходной</p>
+          <div class="contact-hours">
+            <h3>Часы работы</h3>
+            <dl>
+              <dt>Пн–Пт</dt><dd>08:00–18:00</dd>
+              <dt>Сб</dt><dd>09:00–14:00</dd>
+              <dt>Вс</dt><dd>Выходной</dd>
+            </dl>
+          </div>
           <div class="contact-channels" role="group" aria-label="Написать мастерской">
             <a class="button button-outline channel-link" href="https://vk.ru/remontyo" aria-label="ВКонтакте" title="ВКонтакте">
               <img src="./assets/vk-logo.png" width="32" height="32" alt="">
@@ -296,11 +299,5 @@
     </div>
   </dialog>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <p>Учебный прототип. Телефон и график взяты из открытых справочников.</p>
-      <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
-    </div>
-  </footer>
 </body>
 </html>
