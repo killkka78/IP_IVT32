@@ -16,7 +16,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--sans); }
 a { color: inherit; text-underline-offset: .22em; }
 button { font: inherit; }
@@ -107,6 +107,32 @@ h1 { margin-top: .55rem; font-size: clamp(2rem, 4.55vw, 3.5rem); letter-spacing:
 .work-pair figcaption { margin-top: .5rem; font-size: .85rem; color: var(--muted); text-align: center; }
 .work-section .work-pair figcaption { padding: .3rem .5rem; border: 1px solid var(--line); border-radius: .28rem; background: var(--paper); }
 .work-section .work-pair figure:last-child figcaption { background: var(--accent-light); color: var(--accent-dark); }
+
+html:has(.work-viewer[open]) { overflow: hidden; }
+.work-viewer {
+  width: min(100% - 1.5rem, 38rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.work-viewer::backdrop { background: rgb(44 38 34 / 78%); }
+.work-viewer-content { display: grid; gap: .55rem; padding: .65rem; }
+.viewer-close { justify-self: end; }
+.viewer-button { width: 2.75rem; min-height: 2.75rem; padding: 0; font-size: 1.45rem; line-height: 1; }
+.work-viewer img {
+  width: auto;
+  height: auto;
+  max-height: min(64dvh, 40rem);
+  margin-inline: auto;
+  border-radius: .35rem;
+  touch-action: pan-y pinch-zoom;
+}
+.viewer-caption { margin-top: .5rem; text-align: center; font-weight: 600; }
+.viewer-nav { display: flex; align-items: center; justify-content: center; gap: .85rem; }
+.viewer-position { min-width: 3.5rem; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
 
 .process { background: var(--paper); border-bottom: 1px solid var(--line); }
 .process-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 2.25rem; margin: 1.8rem 0 0; padding-left: 1.45rem; }

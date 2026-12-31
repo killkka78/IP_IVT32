@@ -42,3 +42,85 @@ filters.forEach((button) => {
 });
 
 document.querySelector('.filters').hidden = false;
+
+const viewer = document.querySelector('#work-viewer');
+const photoLinks = Array.from(document.querySelectorAll('#work .work-pair a'));
+
+function enableWorkViewer() {
+  const image = viewer.querySelector('img');
+  const caption = viewer.querySelector('.viewer-caption');
+  const position = viewer.querySelector('.viewer-position');
+  let currentIndex = 0;
+  let opener;
+  let swipeStart;
+
+  function showPhoto(index) {
+    currentIndex = (index + photoLinks.length) % photoLinks.length;
+    const link = photoLinks[currentIndex];
+    const workTitle = link.closest('.work-card').querySelector('h3').textContent;
+    const state = link.closest('figure').querySelector('figcaption').textContent;
+    image.alt = link.querySelector('img').alt;
+    image.src = link.href;
+    caption.textContent = `${workTitle} · ${state}`;
+    position.textContent = `${currentIndex + 1} из ${photoLinks.length}`;
+  }
+
+  photoLinks.forEach((link, index) => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      event.preventDefault();
+      opener = link;
+      showPhoto(index);
+      viewer.showModal();
+    });
+  });
+
+  viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+  viewer.querySelectorAll('[data-photo-step]').forEach((button) => {
+    button.addEventListener('click', () => showPhoto(currentIndex + Number(button.dataset.photoStep)));
+  });
+
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showPhoto(currentIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer) {
+      viewer.close();
+    }
+  });
+  viewer.addEventListener('close', () => {
+    swipeStart = undefined;
+    opener.focus({ preventScroll: true });
+  });
+
+  image.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch' && event.isPrimary) {
+      swipeStart = { x: event.clientX, y: event.clientY };
+    }
+  });
+  image.addEventListener('pointerup', (event) => {
+    if (!swipeStart || !event.isPrimary) {
+      return;
+    }
+    const dx = event.clientX - swipeStart.x;
+    const dy = event.clientY - swipeStart.y;
+    swipeStart = undefined;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) {
+      showPhoto(currentIndex + (dx < 0 ? 1 : -1));
+    }
+  });
+  image.addEventListener('pointercancel', () => {
+    swipeStart = undefined;
+  });
+}
+
+if (viewer && typeof viewer.showModal === 'function' && photoLinks.length > 0) {
+  enableWorkViewer();
+}

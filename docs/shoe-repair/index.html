@@ -274,6 +274,21 @@
     </section>
   </main>
 
+  <dialog class="work-viewer" id="work-viewer" aria-label="Просмотр примеров работ">
+    <div class="work-viewer-content">
+      <button class="button button-outline viewer-button viewer-close" type="button" aria-label="Закрыть фото" autofocus>×</button>
+      <figure>
+        <img src="./assets/work/work-1-before.jpg" width="904" height="1200" loading="lazy" alt="">
+        <figcaption class="viewer-caption" aria-live="polite" aria-atomic="true"></figcaption>
+      </figure>
+      <div class="viewer-nav">
+        <button class="button button-outline viewer-button" type="button" data-photo-step="-1" aria-label="Предыдущее фото">←</button>
+        <span class="viewer-position"></span>
+        <button class="button button-outline viewer-button" type="button" data-photo-step="1" aria-label="Следующее фото">→</button>
+      </div>
+    </div>
+  </dialog>
+
   <footer>
     <div class="wrap footer-inner">
       <p>Учебный прототип. Телефон и график взяты из открытых справочников.</p>
