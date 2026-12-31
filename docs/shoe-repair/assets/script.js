@@ -125,14 +125,23 @@ if (viewer && typeof viewer.showModal === 'function' && photoLinks.length > 0) {
   enableWorkViewer();
 }
 
-const mapButton = document.querySelector('#show-contact-map');
 const mapFrame = document.querySelector('#contact-map-frame');
+const mapContainer = mapFrame.closest('.contact-map');
 
-mapButton.addEventListener('click', () => {
-  mapButton.closest('.map-placeholder').hidden = true;
+function loadContactMap() {
   mapFrame.src = mapFrame.dataset.src;
   mapFrame.hidden = false;
-  mapFrame.focus({ preventScroll: true });
-}, { once: true });
+  mapContainer.querySelector('.map-placeholder').hidden = true;
+}
 
-mapButton.hidden = false;
+if ('IntersectionObserver' in window) {
+  const mapObserver = new IntersectionObserver((entries, observer) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      observer.disconnect();
+      loadContactMap();
+    }
+  });
+  mapObserver.observe(mapContainer);
+} else {
+  loadContactMap();
+}
